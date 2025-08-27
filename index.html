@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock and Roll</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎸 Rock and Roll</h1>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="#historia">História</a></li>
+        <li><a href="#bandas">Bandas Icônicas</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="historia">
+      <h2>História do Rock</h2>
+      <p>
+        O Rock and Roll surgiu nos anos 1950, misturando blues, country e rhythm and blues.
+        Artistas como Chuck Berry, Elvis Presley e Little Richard marcaram o início do gênero,
+        que revolucionou a música mundial.
+      </p>
+    </section>
+
+    <section id="bandas">
+      <h2>Bandas Icônicas</h2>
+      <ul>
+        <li>The Beatles</li>
+        <li>Led Zeppelin</li>
+        <li>Queen</li>
+        <li>AC/DC</li>
+        <li>Pink Floyd</li>
+      </ul>
+    </section>
+
+    <section id="galeria">
+      <h2>Galeria</h2>
+      <div class="galeria">
+        <figure>
+          <img src="beatles.jpg" alt="Foto da banda The Beatles em uma rua famosa" />
+          <figcaption>The Beatles</figcaption>
+        </figure>
+        <figure>
+          <img src="led-zeppelin.jpg" alt="Integrantes da banda Led Zeppelin em um show" />
+          <figcaption>Led Zeppelin</figcaption>
+        </figure>
+        <figure>
+          <img src="queen.jpg" alt="Freddie Mercury cantando em um palco lotado" />
+          <figcaption>Queen</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contato">
+      <h2>Contato</h2>
+      <form aria-label="Formulário de contato">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required aria-required="true">
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required aria-required="true">
+
+        <label for="mensagem">Mensagem:</label>
+        <textarea id="mensagem" name="mensagem" rows="4"></textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+  <section id="musica">
+  <h2>Ouça Rock Clássico</h2>
+  <p>
+    Selecione abaixo para ouvir um clássico do rock. 
+    O player possui controles acessíveis para pausar, avançar e ajustar volume.
+  </p>
+  <audio controls aria-label="Player de música com clássico do rock">
+    <source src="rock-classico.mp3" type="audio/mpeg">
+    Seu navegador não suporta a reprodução de áudio.
+  </audio>
+</section>
+<section id="playlist">
+  <h2>Playlist de Rock</h2>
+  <p>Escolha uma faixa e curta o som! O player é acessível com teclado e leitores de tela.</p>
+
+  <audio id="player" controls aria-label="Player de músicas de Rock">
+    <source src="rock-classico.mp3" type="audio/mpeg">
+    Seu navegador não suporta a reprodução de áudio.
+  </audio>
+
+  <ul id="faixas">
+    <li>
+      <button onclick="tocar('rock-classico.mp3')" aria-label="Tocar Rock Clássico">🎸 Rock Clássico</button>
+    </li>
+    <li>
+      <button onclick="tocar('led-zeppelin.mp3')" aria-label="Tocar Led Zeppelin - Immigrant Song">🔥 Led Zeppelin - Immigrant Song</button>
+    </li>
+    <li>
+      <button onclick="tocar('queen.mp3')" aria-label="Tocar Queen - We Will Rock You">👑 Queen - We Will Rock You</button>
+    </li>
+    <li>
+      <button onclick="tocar('acdc.mp3')" aria-label="Tocar AC/DC - Back in Black">⚡ AC/DC - Back in Black</button>
+    </li>
+  </ul>
+</section>
+
+<script>
+  function tocar(musica) {
+    const player = document.getElementById('player');
+    player.src = musica;
+    player.play();
+  }
+</script>
+
+  <footer>
+    <p>&copy; 2025 Rock and Roll - Todos os direitos reservados</p>
+  </footer>
+</body>
+</html>
